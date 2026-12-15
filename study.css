@@ -1,0 +1,250 @@
+/* Local study panels */
+.portable-tools {
+  display: none;
+}
+.progress-pill {
+  color: inherit;
+  cursor: pointer;
+  width: 100%;
+  text-align: start;
+}
+#study {
+  box-sizing: border-box;
+  width: min(660px, 94vw);
+  padding: 0;
+  margin: auto;
+  max-height: 86dvh;
+  border: 1px solid var(--line);
+  border-radius: 16px;
+  background: var(--paper);
+  color: var(--ink);
+  box-shadow: var(--shadow-pop);
+  font: 15px/1.55 var(--font-sans);
+  overflow: hidden;
+}
+#study[open] {
+  display: flex;
+  flex-direction: column;
+}
+#study::backdrop {
+  background: var(--veil);
+  backdrop-filter: blur(5px);
+}
+body:has(#study[open]) {
+  overflow: hidden;
+}
+.study-top,
+.study-foot,
+.study-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+.study-top {
+  padding: 14px 22px;
+  border-bottom: 1px solid var(--line);
+}
+.study-top h2,
+#study h3 {
+  font-size: 21px;
+  font-weight: 780;
+  line-height: 1.25;
+  letter-spacing: -0.035em;
+  margin: 0;
+}
+.study-top button {
+  font-size: 24px;
+  line-height: 1;
+  width: 34px;
+  height: 34px;
+  border-radius: 8px;
+  color: var(--ink);
+  background: var(--paper-sunk);
+}
+.study-body {
+  overflow: auto;
+  overscroll-behavior: contain;
+  padding: 22px;
+}
+#study h3 {
+  margin: 10px 0 16px;
+}
+#study p {
+  margin: 10px 0;
+}
+#study button,
+#study select,
+.portable-tools button {
+  cursor: pointer;
+}
+#study .action,
+#study select,
+.portable-tools button {
+  border: 1px solid var(--line);
+  border-radius: 9px;
+  background: var(--paper-raised);
+  color: var(--ink);
+  padding: 10px 14px;
+  text-align: start;
+  font: inherit;
+  font-weight: 560;
+  box-shadow: var(--shadow-ctl);
+}
+#study button:not(:disabled):hover,
+.portable-tools button:hover {
+  background: var(--paper-sunk);
+}
+#study .primary,
+#study .primary:hover {
+  background: var(--coral-deep);
+  color: white;
+  border-color: transparent;
+}
+#study .answers {
+  display: grid;
+  gap: 9px;
+}
+#study .action:disabled {
+  cursor: default;
+  opacity: 0.72;
+}
+#study .right:disabled {
+  background: var(--coral-100);
+  color: var(--coral-ink);
+  border-color: var(--coral);
+  opacity: 1;
+}
+#study .wrong {
+  text-decoration: line-through;
+}
+#study .feedback {
+  background: var(--paper-sunk);
+  padding: 14px;
+  border-radius: 10px;
+  margin: 18px 0 0;
+}
+.study-label {
+  color: var(--coral-deep);
+  text-transform: uppercase;
+  font-size: 12px;
+  letter-spacing: 0.07em;
+  font-weight: 720;
+}
+.study-foot {
+  margin-top: 22px;
+}
+#study .review {
+  color: var(--ink);
+  font-weight: 650;
+  text-decoration: underline;
+  text-decoration-color: var(--coral);
+  text-underline-offset: 4px;
+}
+#study .review:hover {
+  color: var(--coral-deep);
+}
+#study select {
+  width: 100%;
+}
+.notes article {
+  padding: 18px 0 8px;
+}
+.notes article + article {
+  border-top: 1px solid var(--line);
+}
+.notes article > a {
+  font-size: 18px;
+  letter-spacing: -0.02em;
+}
+.notes p a {
+  font-size: 13px;
+}
+.tokens {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-block: 20px;
+}
+#study .tokens button {
+  min-width: 46px;
+  text-align: center;
+  font: 600 16px var(--font-mono);
+}
+.stats {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 8px;
+  margin-bottom: 24px;
+}
+.stats div {
+  background: var(--paper-sunk);
+  border-radius: 10px;
+  font-size: 13px;
+  padding: 12px;
+}
+.stats b {
+  display: block;
+  font-size: 20px;
+  letter-spacing: -0.04em;
+}
+.study-row {
+  padding: 10px 0;
+  border-top: 1px solid var(--line);
+  font-size: 14px;
+}
+.study-row + .study-row {
+  margin: 0;
+}
+.study-row progress {
+  width: 20%;
+  height: 9px;
+  accent-color: var(--coral);
+  margin-inline-start: auto;
+}
+.study-row span {
+  font: 13px var(--font-mono);
+  color: var(--ink-2);
+}
+#study .study-row + h3 {
+  margin-top: 20px;
+}
+@media (max-width: 899.98px) {
+  .portable-tools {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 5px;
+    padding: 0 8px 10px;
+  }
+  .portable-tools button {
+    display: flex;
+    gap: 5px;
+    align-items: center;
+    font-size: 12px;
+    padding: 8px;
+  }
+  .portable-tools svg {
+    width: 16px;
+    height: 16px;
+  }
+  .sidebar:has(.portable-tools) {
+    display: flex;
+    flex-direction: column;
+  }
+  .sidebar .tree {
+    flex: 1;
+    min-height: 0;
+    overflow: auto;
+  }
+  .study-body {
+    padding: 16px;
+  }
+  .stats div {
+    font-size: 12px;
+    padding: 7px;
+  }
+  .stats b {
+    font-size: 16px;
+  }
+}

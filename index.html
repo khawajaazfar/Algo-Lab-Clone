@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#f7f4ee" />
+    <meta name="color-scheme" content="light dark" />
+    <meta
+      name="description"
+      content="Explore data structures and algorithms with 86 interactive lessons, step-by-step diagrams, quizzes and challenges."
+    />
+    <title>Algo Lab</title>
+    <link rel="icon" href="mark.svg" />
+    <script>
+      let theme = matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light'
+      try {
+        theme = localStorage.getItem('algolab:theme') || theme
+      } catch {}
+      document.documentElement.dataset.theme = theme
+    </script>
+    <link rel="stylesheet" href="course.css" />
+    <link rel="stylesheet" href="study.css" />
+    <script defer src="course.js"></script>
+    <script defer src="study.js"></script>
+    <script defer src="player.js"></script>
+  </head>
+  <body>
+    <div id="app" class="app">
+      <header class="topbar"></header>
+      <div class="workspace">
+        <aside class="sidebar"></aside>
+        <main class="lesson card">
+          <header class="lesson__head"></header>
+          <section class="system-view panel"><div class="system-view__stage"></div></section>
+          <section class="steps panel"></section>
+        </main>
+        <aside class="rail"></aside>
+      </div>
+      <div class="scrim" data-menu-close></div>
+    </div>
+    <dialog id="study" aria-labelledby="study-title"></dialog>
+    <noscript>Enable JavaScript to play the lessons.</noscript>
+  </body>
+</html>
