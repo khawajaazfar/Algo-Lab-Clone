@@ -1,4 +1,4 @@
-# Algo Lab · static frontend
+# AlgoFlow · static frontend
 
 Extract the ZIP into an empty folder. Keep the fonts and locales folders next to index.html. You can open index.html directly in a modern browser. The app uses HTML, CSS and JavaScript and has no backend, API keys, database or build step.
 
@@ -29,6 +29,7 @@ Check the deployed page by opening `/#/binary-search/2`, refreshing, and going t
 - `index.html` defines the layout and loads the local files.
 - `player.js` controls the toolbar, lesson tree, keyboard actions, step navigation and routing.
 - `study.js` contains the quizzes, challenges, review notes and progress panel. Edit the questions and puzzles arrays here.
+- `theme.css` is the AlgoFlow visual layer. Change its light and dark color tokens to retheme the app.
 - `study.css` styles the study panels and mobile menu.
 - `course.js` and `course.css` contain the adapted browser bundle and styles for lesson content, diagrams, cards, search and language controls. They are compiled assets, not the author's original development repository.
 - `locales/` holds 20 additional course languages. English is in the main bundle.

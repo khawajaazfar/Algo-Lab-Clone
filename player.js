@@ -50,13 +50,8 @@
     const dark = document.documentElement.dataset.theme === 'dark'
     $('.topbar').innerHTML = `
       <button data-menu class="tool-btn tool-btn--icon topbar__menu" aria-expanded="false" aria-label="${t('Course contents')}">${icon('menu')}</button>
-      <a href="#/big-o/1" aria-label="${t('Algo Lab home')}" class="brand">
-        <span class="brand__mark"><svg viewBox="0 0 32 32" aria-hidden="true">
-          <rect width="32" height="32" rx="8" fill="var(--brand-tile)"/>
-          <g stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7">
-            <path d="M7 11 16 6.5 25 11 16 15.5Z" stroke="var(--coral)" fill="var(--coral)"/>
-            <path d="M7 16l9 4.5 9-4.5M7 21l9 4.5 9-4.5" stroke="var(--brand-line)" fill="none"/>
-          </g></svg></span><span class="brand__name">Algo <mark>Lab</mark></span>
+      <a href="#/big-o/1" aria-label="AlgoFlow" class="brand">
+        <img class="brand__mark" src="mark.svg" alt="" width="34" height="34" /><span class="brand__name">Algo<em>Flow</em></span>
       </a>
       <nav class="nav" aria-label="${t('Sections')}">
         <a href="#/${current?.id || 'big-o'}/${step + 1}" class="nav__item is-active" aria-current="page">${icon('book')}<span>${t('Learn')}</span></a>
@@ -84,29 +79,31 @@
       const active = current.id === item.id,
         finished = isDone(item.id)
       return `<li role="none"><a role="treeitem" href="#/${item.id}" class="tree__lesson${active ? ' is-active' : ''}${finished ? ' is-done' : ''}" ${active ? 'aria-current="page"' : ''}>
-        ${icon(finished ? 'fileCheck' : 'file')}<span>${t(item.title)}</span></a></li>`
+        <span class="lesson-dot">${finished ? icon('check') : ''}</span><span>${t(item.title)}</span></a></li>`
     }
     const chapters = catalog.chapters.map(({ title, lessons }, i) => {
       const selected = lessons.some((l) => l.id === current.id)
       const open = expanded === i
       return `<li class="tree__chapter${selected ? ' is-current' : ''}${open ? ' is-open' : ''}" role="none">
         <button class="tree__row" role="treeitem" aria-expanded="${open}" data-chapter="${i}">
-          ${icon('chevronRight', 'tree__caret')}${icon('folder', 'tree__folder')}
-          <span class="tree__title">${String(i + 1).padStart(2, '0')}. ${t(title)}</span>
-          <span class="tree__count">${lessons.filter((l) => isDone(l.id)).length}/${lessons.length}</span>
+          <span class="chapter-number">${String(i + 1).padStart(2, '0')}</span>
+          <span class="tree__title">${t(title)}</span>
+          <span class="tree__count">${lessons.filter((l) => isDone(l.id)).length}/${lessons.length}</span>${icon('chevronRight', 'tree__caret')}
         </button>
         <div class="tree__fold" ${open ? '' : 'inert'}><ul class="tree__lessons" role="group">${lessons.map(row).join('')}</ul></div>
       </li>`
     })
-    sidebar.innerHTML = `<header class="sidebar__head">${icon('folder', 'sidebar__icon')}
+    sidebar.innerHTML = `<header class="sidebar__head">${icon('book', 'sidebar__icon')}
         <h2>${t('Course')}</h2><span>${t('{n} lessons', { n: items.length })}</span></header>
       <div class="portable-tools">${tools.map(([name, symbol]) => `<button data-menu-close data-tool="${name}">${icon(symbol)}${t(name)}</button>`).join('')}</div>
-      <ul class="tree" role="tree" aria-label="${t('Course')}">${chapters.join('')}</ul>
+      
       <button class="progress-pill" data-menu-close data-tool="Progress">
-        <strong>${t('Progress')}</strong><span class="meter"><span style="width:${(100 * done) / items.length}%"></span></span>
-        <span class="progress-pill__count">${done} / ${items.length}</span></button>`
+        <span class="progress-title">${icon('chart')}<strong>${t('Progress')}</strong></span><span class="meter"><span style="width:${(100 * done) / items.length}%"></span></span>
+        <span class="progress-pill__count">${done} / ${items.length}</span></button>
+      <ul class="tree" role="tree" aria-label="${t('Course')}">${chapters.join('')}</ul>`
     $('.tree').scrollTop = y
     heading.innerHTML = Course.heading(current)
+    heading.append(heading.querySelector('.stairs'))
   }
 
   function go(index, intro = false) {
@@ -151,7 +148,7 @@
       el.classList.add('is-fresh')
     }
     if (focus) rail.querySelector('.btn--primary')?.focus({ preventScroll: true })
-    document.title = t(byId.get(id).title) + ' · Algo Lab'
+    document.title = t(byId.get(id).title) + ' · AlgoFlow'
     window.scrollTo(0, 0)
     const active = $('.tree__lesson.is-active')
     if (!sidebar.inert) active.scrollIntoView({ block: 'nearest' })

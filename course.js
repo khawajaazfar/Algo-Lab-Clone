@@ -3679,7 +3679,7 @@ find_best(towns):
   function eu(e2) {
     document.documentElement.dataset.theme = e2;
     let t2 = e2 === `dark`;
-    document.querySelector(`meta[name="theme-color"]`)?.setAttribute(`content`, t2 ? `#0b0c0e` : `#f7f4ee`);
+    document.querySelector(`meta[name="theme-color"]`)?.setAttribute(`content`, t2 ? `#0c1020` : `#f2f5fb`);
     for (let e3 of document.querySelectorAll(`[data-theme-toggle]`)) e3.innerHTML = K2(t2 ? `sun` : `moon`), e3.setAttribute(`aria-label`, S(t2 ? `Switch to the light theme` : `Switch to the dark theme`));
   }
   function tu(e2) {
